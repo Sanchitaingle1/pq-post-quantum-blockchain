@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<head>
+
+<title>Mining Block</title>
+<style>
+    body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ffb6c1,#ffc0cb,#ffe4ec);
+    text-align:center;
+    color:#6a004b;
+    }
+    </style>
+  <style>h1{
+    font-size:44px;
+    letter-spacing:1px;
+    color:#d81b60;
+    text-shadow:0 3px 10px rgba(255,105,180,0.4);
+    }</style>
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#ffb6c1,#ffc0cb,#ffe4ec);
+text-align:center;
+color:#6a004b;
+}
+
+h1{
+color:#d81b60;
+}
+
+#miner{
+width:120px;
+margin:auto;
+animation:mine 1s infinite alternate;
+}
+
+@keyframes mine{
+0%{transform:translateY(0px)}
+100%{transform:translateY(15px)}
+}
+
+#hash{
+margin-top:20px;
+font-family:monospace;
+background:white;
+padding:15px;
+border-radius:10px;
+width:420px;
+margin:auto;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+#counter{
+font-size:20px;
+margin-top:20px;
+color:#d81b60;
+font-weight:bold;
+}
+
+.sparkle{
+position:absolute;
+width:6px;
+height:6px;
+background:#ff69b4;
+border-radius:50%;
+animation:float 3s infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-300px);opacity:0}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>⛏ Mining Block...</h1>
+
+<img id="miner" src="https://cdn-icons-png.flaticon.com/512/3062/3062634.png">
+
+<p>Searching for hash starting with <b>0000</b></p>
+
+<div id="counter">Hash Attempts: 0</div>
+
+<div id="hash">Starting miner...</div>
+
+<script>
+
+let attempts = 0
+
+function randomHash(){
+
+const chars="abcdef0123456789"
+
+let hash=""
+
+for(let i=0;i<64;i++){
+
+hash+=chars[Math.floor(Math.random()*chars.length)]
+
+}
+
+return hash
+}
+
+function mine(){
+
+attempts++
+
+document.getElementById("counter").innerText =
+"Hash Attempts: " + attempts
+
+let hash=randomHash()
+
+document.getElementById("hash").innerText = hash
+
+if(hash.startsWith("0000")){
+
+window.location="/mine"
+
+}
+
+}
+
+setInterval(mine,80)
+
+
+
+/* floating pink sparkles */
+
+setInterval(function(){
+
+let s=document.createElement("div")
+
+s.className="sparkle"
+
+s.style.left=Math.random()*window.innerWidth+"px"
+
+s.style.top=window.innerHeight+"px"
+
+document.body.appendChild(s)
+
+setTimeout(()=>s.remove(),3000)
+
+},200)
+
+</script>
+
+<style>
+.hashSparkle{
+
+    position:absolute;
+    
+    color:#ff69b4;
+    font-family:monospace;
+    font-size:12px;
+    
+    animation:hashFloat 4s linear;
+    
+    }
+    
+    @keyframes hashFloat{
+    
+    0%{
+    transform:translateY(0);
+    opacity:1;
+    }
+    
+    100%{
+    transform:translateY(-400px);
+    opacity:0;
+    }
+    
+    }
+</style>
+
+
+</body>
+
+</html>

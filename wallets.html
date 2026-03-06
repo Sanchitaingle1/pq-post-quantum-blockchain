@@ -1,0 +1,94 @@
+<html>
+
+<style>
+
+    body{
+    animation:fadein 0.8s;
+    }
+    
+    @keyframes fadein{
+    from{opacity:0; transform:translateY(20px)}
+    to{opacity:1; transform:translateY(0)}
+    }
+    
+    </style>
+    <style>
+
+        body{
+        font-family:Arial;
+        background:linear-gradient(135deg,#ffb6c1,#ffc0cb,#ffe4ec);
+        color:#6a004b;
+        text-align:center;
+        }
+        
+        h1{
+        color:#d81b60;
+        }
+        
+        table{
+        margin:auto;
+        border-collapse:collapse;
+        background:white;
+        border-radius:10px;
+        overflow:hidden;
+        box-shadow:0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        th{
+        background:#ff69b4;
+        color:white;
+        padding:12px;
+        }
+        
+        td{
+        padding:10px;
+        }
+        
+        tr:nth-child(even){
+        background:#ffe4ec;
+        }
+        
+        button{
+        background:#ff69b4;
+        border:none;
+        color:white;
+        padding:10px 20px;
+        border-radius:20px;
+        cursor:pointer;
+        }
+        
+        button:hover{
+        background:#d81b60;
+        }
+        
+        a{
+        color:#d81b60;
+        font-weight:bold;
+        text-decoration:none;
+        }
+        
+        </style>
+<body>
+
+<h1>Wallet Balances</h1>
+
+<table border="1">
+
+<tr>
+<th>Wallet</th>
+<th>Balance</th>
+</tr>
+
+{% for wallet,balance in balances.items() %}
+
+<tr>
+<td>{{wallet}}</td>
+<td>{{balance}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

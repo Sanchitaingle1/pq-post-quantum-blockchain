@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Transaction Explorer</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#ffb6c1,#ffc0cb,#ffe4ec);
+text-align:center;
+color:#6a004b;
+}
+
+table{
+margin:auto;
+border-collapse:collapse;
+background:white;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+th{
+background:#ff69b4;
+color:white;
+padding:10px;
+}
+
+td{
+padding:10px;
+}
+
+tr:nth-child(even){
+background:#ffe4ec;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Transaction Explorer</h1>
+
+<table border="1">
+
+<tr>
+<th>Sender</th>
+<th>Receiver</th>
+<th>Amount</th>
+<th>Block</th>
+</tr>
+
+{% for tx in transactions %}
+
+<tr>
+<td>{{ tx.sender }}</td>
+<td>{{ tx.receiver }}</td>
+<td>{{ tx.amount }}</td>
+<td>{{ tx.block }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+    body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ffb6c1,#ffc0cb,#ffe4ec);
+    text-align:center;
+    color:#6a004b;
+    }
+    </style>
+
+
+
+<head>
+
+<title>Post-Quantum Blockchain</title>
+
+<style>
+
+body{
+margin:0;
+font-family: "Segoe UI", Arial;
+background:linear-gradient(135deg,#ffb6c1,#ffc0cb,#ffe4ec);
+text-align:center;
+color:#6a004b;
+overflow-x:hidden;
+}
+
+/* header */
+
+h1{
+margin-top:40px;
+font-size:42px;
+color:#d81b60;
+}
+
+/* layout container */
+
+.container{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:30px;
+margin-top:40px;
+}
+
+/* transaction card */
+
+.card{
+
+background:white;
+padding:30px;
+border-radius:20px;
+width:320px;
+
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+
+transition:transform .3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+/* inputs */
+
+input{
+width:90%;
+padding:10px;
+margin:8px 0;
+border-radius:10px;
+border:1px solid #ffc0cb;
+}
+
+/* buttons */
+
+button{
+background:#ff69b4;
+border:none;
+padding:12px 20px;
+color:white;
+border-radius:25px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#d81b60;
+transform:scale(1.05);
+}
+
+/* navigation buttons */
+
+.nav{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+justify-content:center;
+margin-top:20px;
+}
+
+/* sparkle particles */
+
+.sparkle{
+position:absolute;
+width:6px;
+height:6px;
+background:#ff69b4;
+border-radius:50%;
+animation:float 4s linear;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-300px);
+opacity:0;
+}
+}
+
+.hashFloat{
+
+position:absolute;
+
+color:#ff69b4;
+
+font-family:monospace;
+
+font-size:12px;
+
+opacity:0.8;
+
+animation:float 4s linear;
+
+text-shadow:0 0 8px #ff69b4;
+
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0);
+opacity:1;
+}
+
+100%{
+transform:translateY(-400px);
+opacity:0;
+}
+
+}
+
+.sparkle{
+position:absolute;
+width:6px;
+height:6px;
+background:#ff69b4;
+border-radius:50%;
+animation:float 4s linear;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-300px);
+opacity:0;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>⛓ Post-Quantum Blockchain Explorer</h1>
+
+<div class="container">
+
+<div class="card">
+
+<h3>Add Transaction</h3>
+
+<form action="/add_transaction" method="POST">
+
+<input name="sender" placeholder="Sender" required>
+
+<input name="receiver" placeholder="Receiver" required>
+
+<input name="amount" type="number" placeholder="Amount" required>
+
+<br><br>
+
+<button type="submit">Add Transaction</button>
+
+</form>
+
+</div>
+
+<div class="nav">
+
+<a href="/explorer"><button>Blockchain Explorer</button></a>
+
+<a href="/analytics"><button>Analytics</button></a>
+
+<a href="/wallets"><button>Wallet Balances</button></a>
+
+<a href="/chain_visual"><button>Chain Visualization</button></a>
+
+<a href="/mining"><button>Start Mining</button></a>
+
+</div>
+
+</div>
+
+<script>
+
+/* sparkle animation */
+
+
+</script>
+  
+<script>
+
+    setInterval(function(){
+    
+    let s=document.createElement("div")
+    
+    s.className="sparkle"
+    
+    s.style.left=Math.random()*window.innerWidth+"px"
+    s.style.top=window.innerHeight+"px"
+    
+    document.body.appendChild(s)
+    
+    setTimeout(()=>s.remove(),4000)
+    
+    },250)
+    
+    </script>
+
+</body>
+
+</html>

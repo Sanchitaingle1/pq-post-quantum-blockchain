@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Blockchain Visualizer</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#ffb6c1,#ffc0cb,#ffe4ec);
+text-align:center;
+color:#6a004b;
+}
+
+h1{
+color:#d81b60;
+}
+
+.chain{
+display:flex;
+justify-content:center;
+align-items:center;
+flex-wrap:wrap;
+margin-top:50px;
+gap:30px;
+}
+
+.block{
+
+background:white;
+border-radius:15px;
+padding:20px;
+width:160px;
+
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+
+position:relative;
+
+animation:pop 0.7s ease;
+
+}
+
+.block::after{
+
+content:"➜";
+position:absolute;
+right:-25px;
+top:40%;
+font-size:24px;
+color:#d81b60;
+
+}
+
+.block:last-child::after{
+display:none;
+}
+
+@keyframes pop{
+
+0%{
+transform:scale(0);
+opacity:0;
+}
+
+100%{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+.hash{
+font-size:10px;
+word-break:break-all;
+color:#777;
+}
+
+</style>
+<script>
+
+    setInterval(function(){
+    
+    location.reload()
+    
+    },5000)
+    
+    </script>
+</head>
+
+<body>
+
+<h1>Blockchain Visualizer</h1>
+
+<div class="chain">
+
+{% for block in chain %}
+
+<div class="block">
+
+<h3>Block {{block.index}}</h3>
+
+<p>TX: {{block.transactions|length}}</p>
+
+<p class="hash">
+{{block.block_hash[:18]}}...
+</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+
+</html>

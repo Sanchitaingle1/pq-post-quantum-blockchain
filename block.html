@@ -1,0 +1,105 @@
+
+<style>
+
+    body{
+    animation:fadein 0.8s;
+    }
+    
+    @keyframes fadein{
+    from{opacity:0; transform:translateY(20px)}
+    to{opacity:1; transform:translateY(0)}
+    }
+    
+    </style>
+
+<style>
+
+    body{
+    font-family:Arial;
+    background:linear-gradient(135deg,#ffb6c1,#ffc0cb,#ffe4ec);
+    color:#6a004b;
+    text-align:center;
+    }
+    
+    h1{
+    color:#d81b60;
+    }
+    
+    table{
+    margin:auto;
+    border-collapse:collapse;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    th{
+    background:#ff69b4;
+    color:white;
+    padding:12px;
+    }
+    
+    td{
+    padding:10px;
+    }
+    
+    tr:nth-child(even){
+    background:#ffe4ec;
+    }
+    
+    button{
+    background:#ff69b4;
+    border:none;
+    color:white;
+    padding:10px 20px;
+    border-radius:20px;
+    cursor:pointer;
+    }
+    
+    button:hover{
+    background:#d81b60;
+    }
+    
+    a{
+    color:#d81b60;
+    font-weight:bold;
+    text-decoration:none;
+    }
+    
+    </style>
+<html>
+
+<body>
+
+<h2>Block Details</h2>
+
+<p><b>Index:</b> {{block.index}}</p>
+<p><b>Timestamp:</b> {{block.timestamp}}</p>
+<p><b>Hash:</b> {{block.block_hash}}</p>
+<p><b>Previous Hash:</b> {{block.previous_hash}}</p>
+
+<h3>Transactions</h3>
+
+<table border="1">
+
+<tr>
+<th>Sender</th>
+<th>Receiver</th>
+<th>Amount</th>
+</tr>
+
+{% for tx in block.transactions %}
+
+<tr>
+<td>{{tx.sender}}</td>
+<td>{{tx.receiver}}</td>
+<td>{{tx.amount}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

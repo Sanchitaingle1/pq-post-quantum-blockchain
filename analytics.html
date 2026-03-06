@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Blockchain Analytics</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+background:linear-gradient(135deg,#ffb6c1,#ffc0cb,#ffe4ec);
+font-family:Arial;
+text-align:center;
+}
+
+h1{
+color:#d81b60;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Blockchain Analytics</h1>
+
+<canvas id="chart" width="400" height="200"></canvas>
+
+<!-- Store Flask data safely -->
+<script id="totals-data" type="application/json">
+{{ totals | tojson }}
+</script>
+
+<script>
+
+const totals = JSON.parse(
+document.getElementById("totals-data").textContent
+)
+
+const labels = Object.keys(totals)
+const values = Object.values(totals)
+
+const ctx = document.getElementById("chart")
+
+new Chart(ctx, {
+type: "bar",
+data: {
+labels: labels,
+datasets: [{
+label: "Total Sent",
+data: values,
+backgroundColor: "#ff69b4"
+}]
+}
+})
+
+</script>
+
+</body>
+
+</html>
